@@ -122,3 +122,10 @@ if (fs.existsSync(assets)) {
   fs.cpSync(assets, path.join(OUT, 'assets'), { recursive: true });
 }
 console.log('Copied assets');
+
+// Block folder listings: visiting /l/ or /assets/ goes back to the start page
+const stub = '<!DOCTYPE html><meta http-equiv="refresh" content="0; url=../">';
+fs.writeFileSync(path.join(OUT, 'l', 'index.html'), stub);
+if (fs.existsSync(path.join(OUT, 'assets'))) fs.writeFileSync(path.join(OUT, 'assets', 'index.html'), stub);
+
+console.log(`Built ${levels.length} levels into dist/`);
