@@ -1,0 +1,29 @@
+<!--
+title: Static
+answer: aurora
+-->
+    <p>The message came through, but it's lost in the dark.</p>
+    <p class="hint">Maybe it needs a different light.</p>
+
+    <img class="transmission" src="../assets/levels/l06-a.png" alt="A transmission panel with corrupted data and a waveform">
+
+    <details class="hint-box">
+      <summary>Hint 1</summary>
+      <p>The message is there. It's just the same color as what's behind it.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 2</summary>
+      <p>Right-click the panel and choose <strong>Inspect</strong>.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 3</summary>
+      <p>In the <strong>Styles</strong> panel, find <code>background-color</code> and change it.</p>
+    </details>
+
+    <style>
+      .transmission {
+        display: block; width: 100%; max-width: 640px; height: auto; margin: 24px auto 0;
+        background-color: #0b141b;
+        border: 1px solid #4cf0ff44; border-radius: 8px;
+      }
+    </style>

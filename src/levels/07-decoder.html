@@ -1,0 +1,49 @@
+<!--
+title: Jammed
+answer: eclipse
+-->
+    <p>The decoder caught the message, but its output is jammed.</p>
+    <p class="hint">Something in here has been squeezed out of sight.</p>
+
+    <div class="decoder">
+      <p class="decoder-label">DECODER OUTPUT <span class="cursor">_</span></p>
+      <div class="decoded-message">
+        <img src="../assets/levels/l08-a.png" alt="">
+      </div>
+    </div>
+
+    <details class="hint-box">
+      <summary>Hint 1</summary>
+      <p>The message is inside the decoder screen. It's just been squeezed too small to see.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 2</summary>
+      <p>Right-click the screen and choose <strong>Inspect</strong>. Look inside it for the element that holds the message.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 3</summary>
+      <p>Check its <code>width</code>, <code>height</code> and <code>padding</code> in the <strong>Styles</strong> panel. Try unchecking them, or giving them sensible values.</p>
+    </details>
+
+    <style>
+      .decoder {
+        position: relative; width: 100%; max-width: 560px; height: 220px; margin: 24px auto 0;
+        overflow: hidden; text-align: left;
+        background: #0b141b; border: 1px solid #4cf0ff55; border-radius: 8px;
+      }
+      .decoder-label {
+        margin: 0; padding: 12px 16px 0;
+        font: 13px/1.4 'Courier New', monospace; letter-spacing: .25em; color: #4cf0ffaa;
+      }
+      .decoder .cursor { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .decoder .cursor { animation: none; } }
+
+      .decoded-message {
+        width: 0;
+        height: 0;
+        padding: 400px 0 0 0;
+        overflow: hidden;
+      }
+      .decoded-message img { display: block; width: 100%; height: auto; }
+    </style>
