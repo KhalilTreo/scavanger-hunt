@@ -1,0 +1,9 @@
+.transmission {
+  position: relative; width: 100%; max-width: 640px; margin: 24px auto 0;
+  background-color: #0b141b;
+  border: 1px solid #4cf0ff44; border-radius: 8px; overflow: hidden;
+}
+.transmission img { display: block; width: 100%; height: auto; }
+.transmission canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* clicks pass through the picture layers to the panel itself */
+.transmission img, .transmission canvas { pointer-events: none; user-select: none; }

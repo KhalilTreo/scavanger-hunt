@@ -5,7 +5,10 @@ answer: aurora
     <p>The message came through, but it's lost in the dark.</p>
     <p class="hint">Maybe it needs a different light.</p>
 
-    <img class="transmission" src="../assets/levels/l06-a.png" alt="A transmission panel with corrupted data and a waveform">
+    <div class="transmission">
+      <img src="../assets/levels/l06-a.png" alt="A transmission panel with corrupted data and a waveform">
+      <canvas id="signal" width="1200" height="600"></canvas>
+    </div>
 
     <details class="hint-box">
       <summary>Hint 1</summary>
@@ -19,11 +22,3 @@ answer: aurora
       <summary>Hint 3</summary>
       <p>In the <strong>Styles</strong> panel, find <code>background-color</code> and change it.</p>
     </details>
-
-    <style>
-      .transmission {
-        display: block; width: 100%; max-width: 640px; height: auto; margin: 24px auto 0;
-        background-color: #0b141b;
-        border: 1px solid #4cf0ff44; border-radius: 8px;
-      }
-    </style>

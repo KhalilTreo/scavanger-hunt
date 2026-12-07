@@ -1,0 +1,9 @@
+.radar { width: 100%; max-width: 680px; margin: 24px auto 0; }
+.radar img { display: block; width: 100%; height: auto; }
+.radar-status {
+  font-family: 'Courier New', monospace; font-size: 13px; letter-spacing: .3em;
+  color: #9fd8ff; text-shadow: 0 0 8px #9fd8ff88; margin: 10px 0 0;
+}
+.radar .blink { color: #ffd36b; animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .radar .blink { animation: none; } }
