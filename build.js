@@ -43,6 +43,9 @@ function parsePage(file) {
   return { meta, body: raw.slice(m[0].length) };
 }
 
+const DEBUG = process.argv.includes('--debug'); // dev.js passes this
+const debugList = [];
+
 const fill = (tpl, vars) => tpl.replace(/{{(\w+)}}/g, (_, k) => (k in vars ? vars[k] : ''));
 
 const FORM = `<form id="answer-form" autocomplete="off">
@@ -92,6 +95,7 @@ levels.forEach((lv, i) => {
     form: lv.meta.form === 'off' ? '' : FORM,
   });
   const url = writePage(prevKeys, html, lv.file);
+  debugList.push({ n: i + 1, title: lv.meta.title || `Level ${i + 1}`, file: lv.file, url: 'l/' + url, answers: lv.meta.answers });
   console.log(`  ${String(i + 1).padStart(3)}  ${lv.file.padEnd(20)} l/${url}   answer: ${lv.meta.answers.join(' | ')}`);
   prevKeys = lv.meta.answers;
 });
@@ -104,6 +108,7 @@ const winUrl = writePage(
   'win.html'
 );
 console.log(`  END  ${'win.html'.padEnd(20)} l/${winUrl}\n`);
+debugList.push({ n: 'END', title: win.meta.title || 'The End', file: 'win.html', url: 'l/' + winUrl, answers: [] });
 
 // Static files
 const startUrl = 'l/' + slug(config.startKey) + '.html';
@@ -114,6 +119,13 @@ fs.writeFileSync(
 for (const f of ['style.css', 'game.js', '404.html', 'robots.txt', 'suits.js', 'suits.css', "audio.js"]) {
   fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 }
+
+// Debug mode: save the level list for dev.js's /debug page. Written next to
+// build.js, never into dist/, so it can't be uploaded with the site.
+const debugFile = path.join(ROOT, '.debug-levels.json');
+if (DEBUG) fs.writeFileSync(debugFile, JSON.stringify(debugList, null, 2));
+else fs.rmSync(debugFile, { force: true });
+
 console.log(`Built ${levels.length} levels into dist/`);
 
 // Copy images, audio, etc.
@@ -127,5 +139,3 @@ console.log('Copied assets');
 const stub = '<!DOCTYPE html><meta http-equiv="refresh" content="0; url=../">';
 fs.writeFileSync(path.join(OUT, 'l', 'index.html'), stub);
 if (fs.existsSync(path.join(OUT, 'assets'))) fs.writeFileSync(path.join(OUT, 'assets', 'index.html'), stub);
-
-console.log(`Built ${levels.length} levels into dist/`);

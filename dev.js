@@ -67,11 +67,12 @@ let copied = false; // only copy on the first build, so later rebuilds don't ove
 
 // --- build -------------------------------------------------------------------
 function build() {
-  const result = spawnSync(process.execPath, [path.join(ROOT, 'build.js')], { stdio: 'inherit' });
+  const result = spawnSync(process.execPath, [path.join(ROOT, 'build.js'), '--debug'], { stdio: 'inherit' });
   lastFingerprint = fingerprint(); // anything the build itself touched is the new baseline
   if (result.status === 0) {
     const justCopied = !copied && (copied = copyToClipboard(URL_TEXT));
-    console.log(`\nServing at ${URL_TEXT}${justCopied ? '  (link copied to clipboard)' : ''}  (Ctrl+C to stop)\n`);
+    console.log(`\nServing at ${URL_TEXT}${justCopied ? '  (link copied to clipboard)' : ''}  (Ctrl+C to stop)`);
+    console.log(`Level list:  ${URL_TEXT}/debug\n`);
   } else console.log('\nBuild failed: fix the error above and save again.\n');
 }
 
@@ -98,7 +99,31 @@ function send(res, status, file, method, url) {
   });
 }
 
+// --- debug page: every level, its link and its answer -------------------------
+// Built on request from .debug-levels.json, which build.js writes (outside dist/)
+// when run with --debug. It never exists in dist/, so it can't be uploaded.
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function debugPage() {
+  let levels;
+  try { levels = JSON.parse(fs.readFileSync(path.join(ROOT, '.debug-levels.json'), 'utf8')); }
+  catch (_) { return '<p>No level list yet. Add the debug lines to build.js (see the notes in dev.js), then save a file to rebuild.</p>'; }
+  const rows = levels.map((l) => `<tr><td>${esc(l.n)}</td><td><a href="/${esc(l.url)}">${esc(l.title)}</a></td>
+    <td><code>${esc(l.file)}</code></td><td>${l.answers.map((a) => `<code>${esc(a)}</code>`).join(' | ') || '<em>(end)</em>'}</td></tr>`).join('');
+  return `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Debug: levels</title>
+  <style>body{margin:0;padding:24px 16px;background:#0d0f12;color:#d8dbe0;font:16px/1.5 system-ui,sans-serif}
+  h1{font-size:20px;margin:0 0 4px}p{color:#7a808a;margin:0 0 16px}table{border-collapse:collapse;width:100%;max-width:900px}
+  td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #262a31;vertical-align:top}th{color:#7a808a;font-weight:normal;font-size:13px}
+  a{color:#c9a24a}code{color:#9fd8ff;font-size:14px}</style>
+  <h1>Debug: all levels</h1><p>Local testing only. This page never goes into dist/.</p>
+  <table><tr><th>#</th><th>Level</th><th>File</th><th>Answer(s)</th></tr>${rows}</table>`;
+}
+
 http.createServer((req, res) => {
+  if (req.url === '/debug' || req.url === '/debug/') {
+    log(req.method, '/debug', 200);
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(debugPage());
+  }
   let urlPath;
   try { urlPath = decodeURIComponent(new URL(req.url, 'http://x').pathname); }
   catch (_) { res.writeHead(400); return res.end(); }
