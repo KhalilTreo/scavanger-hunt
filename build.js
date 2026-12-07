@@ -72,6 +72,21 @@ const common = {
   salt: config.salt,
   hash: config.hashUrls ? '1' : '0',
 };
+// Optional per-level CSS and JS: 06-transmission.css / 06-transmission.js next to
+// 06-transmission.html. They're copied into dist/l/ under the page's own random-looking
+// name and linked in, so the level's HTML stays clean when players inspect it.
+function withLevelFiles(html, file, name) {
+  const base = path.join(levelDir, file.replace(/\.html$/, ''));
+  if (fs.existsSync(base + '.css')) {
+    fs.copyFileSync(base + '.css', path.join(OUT, 'l', name + '.css'));
+    html = html.replace('</head>', `  <link rel="stylesheet" href="${name}.css">\n</head>`);
+  }
+  if (fs.existsSync(base + '.js')) {
+    fs.copyFileSync(base + '.js', path.join(OUT, 'l', name + '.js'));
+    html = html.replace('</body>', `  <script src="${name}.js"></script>\n</body>`);
+  }
+  return html;
+}
 
 const seen = new Map();
 function writePage(keys, html, label) {
@@ -94,7 +109,7 @@ levels.forEach((lv, i) => {
     content: lv.body,
     form: lv.meta.form === 'off' ? '' : FORM,
   });
-  const url = writePage(prevKeys, html, lv.file);
+  const url = writePage(prevKeys, withLevelFiles(html, lv.file, slug(prevKeys[0])), lv.file);
   debugList.push({ n: i + 1, title: lv.meta.title || `Level ${i + 1}`, file: lv.file, url: 'l/' + url, answers: lv.meta.answers });
   console.log(`  ${String(i + 1).padStart(3)}  ${lv.file.padEnd(20)} l/${url}   answer: ${lv.meta.answers.join(' | ')}`);
   prevKeys = lv.meta.answers;

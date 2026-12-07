@@ -1,0 +1,16 @@
+.signal {
+  max-width: 520px; margin: 24px auto 0; padding: 18px 20px 20px;
+  background: #0b141b; border: 1px solid #4cf0ff44; border-radius: 8px;
+}
+.signal-head {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 14px;
+  font: 13px/1.4 'Courier New', monospace; letter-spacing: .25em; color: #9fd8ff;
+}
+.signal-warn { color: #ff5a7a; }
+.signal audio { display: block; width: 100%; }
+.signal-download {
+  display: inline-block; margin-top: 14px; padding: 8px 16px;
+  border: 1px solid var(--accent); border-radius: 4px; text-decoration: none;
+  font: 14px 'Courier New', monospace; letter-spacing: .1em;
+}
+.signal-download:hover { background: #c9a24a1a; }
