@@ -1,5 +1,5 @@
 <!--
-title: Jammed
+title: Blocked Out
 answer: eclipse
 -->
     <p>The decoder caught the message, but its output is jammed.</p>
@@ -8,7 +8,7 @@ answer: eclipse
     <div class="decoder">
       <p class="decoder-label">DECODER OUTPUT <span class="cursor">_</span></p>
       <div class="decoded-message">
-        <img src="../assets/levels/l08-a.png" alt="">
+        <img src="../assets/levels/l07-a.png" alt="">
       </div>
     </div>
 
@@ -22,7 +22,7 @@ answer: eclipse
     </details>
     <details class="hint-box">
       <summary>Hint 3</summary>
-      <p>Check its <code>width</code>, <code>height</code> and <code>padding</code> in the <strong>Styles</strong> panel. Try unchecking them, or giving them sensible values.</p>
+      <p>Check its <code>width</code> and <code>height</code> in the <strong>Styles</strong> panel. Try unchecking them, or giving them sensible values.</p>
     </details>
 
     <style>
@@ -38,12 +38,11 @@ answer: eclipse
       .decoder .cursor { animation: blink 1s steps(1) infinite; }
       @keyframes blink { 50% { opacity: 0; } }
       @media (prefers-reduced-motion: reduce) { .decoder .cursor { animation: none; } }
-
+      
+      /* You found the message. Something is weird about the width and height. */
       .decoded-message {
         width: 0;
         height: 0;
-        padding: 400px 0 0 0;
-        overflow: hidden;
       }
       .decoded-message img { display: block; width: 100%; height: auto; }
     </style>
