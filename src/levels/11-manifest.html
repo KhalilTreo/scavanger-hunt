@@ -1,0 +1,53 @@
+<!--
+title: Manifest
+answer: comet
+-->
+    <p>The cargo manifest got scrambled during the jump.</p>
+    <p class="hint">The ship's computer saved it in the right order. The screen just doesn't show it that way.</p>
+
+    <ul class="manifest">
+      <li>Cosmic maps</li>
+      <li>Oxygen tanks</li>
+      <li>Magnetic boots</li>
+      <li>Engine core</li>
+      <li>Thermal suits</li>
+    </ul>
+
+    <details class="hint-box">
+      <summary>Hint 1</summary>
+      <p>Look at the first letter of each item. They spell something, but only in the right order.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 2</summary>
+      <p>Right-click the list and choose <strong>Inspect</strong>. The <strong>Elements</strong> panel shows the items in the order they were saved.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 3</summary>
+      <p>In the <strong>Styles</strong> panel, find <code>display: flex</code> on the list and uncheck it.</p>
+    </details>
+
+    <style>
+      .manifest {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-width: 360px;
+        margin: 24px auto 0;
+        padding: 12px 16px;
+        list-style: none;
+        border: 1px solid #4cf0ff44;
+        border-radius: 8px;
+        background: #0b141bcc;
+      }
+      .manifest li { padding: 6px 4px; border-bottom: 1px dashed #4cf0ff22; }
+      .manifest li:last-child { border-bottom: none; }
+      .manifest li::first-letter { color: #4cf0ff; font-weight: bold; }
+
+      /* The scramble: the order each item shows up in on screen.
+         One rule per item. Use each number once. */
+      .manifest li:nth-child(1) { order: 4; }
+      .manifest li:nth-child(2) { order: 2; }
+      .manifest li:nth-child(3) { order: 5; }
+      .manifest li:nth-child(4) { order: 1; }
+      .manifest li:nth-child(5) { order: 3; }
+    </style>
