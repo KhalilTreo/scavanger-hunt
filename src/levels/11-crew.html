@@ -1,0 +1,117 @@
+<!--
+title: Missing Crew Member
+answer: 2847
+-->
+    <p>Someone is missing from the station. The crew database was damaged, and their record is gone.</p>
+    <p class="hint">Find out who they were. Their ID number will get you through.</p>
+
+    <div class="database">
+      <p class="db-head">
+        <span>CREW MANIFEST // STATION KESTREL</span>
+        <span class="db-warn">&#9888; RECORD DAMAGED</span>
+      </p>
+
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>ID</th>
+          <th>Position</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>Rosa Delgado</td>
+          <td>2041</td>
+          <td>Commander</td>
+          <td>Active</td>
+        </tr>
+        <tr>
+          <td>Theo Okafor</td>
+          <td>2156</td>
+          <td>Pilot</td>
+          <td>Active</td>
+        </tr>
+        <tr class="corrupted">
+          <td>▓▓▓▓ ▓▓▓▓▓</td>
+          <td>▓▓▓▓</td>
+          <td>Navigator</td>
+          <td class="missing">MISSING</td>
+        </tr>
+        <tr>
+          <td>Mina Park</td>
+          <td>2389</td>
+          <td>Engineer</td>
+          <td>Active</td>
+        </tr>
+        <tr>
+          <td>Sam Whitfield</td>
+          <td>2412</td>
+          <td>Medic</td>
+          <td>Off duty</td>
+        </tr>
+        <tr>
+          <td>Lena Novak</td>
+          <td>2534</td>
+          <td>Botanist</td>
+          <td>Active</td>
+        </tr>
+        <tr>
+          <td>Arjun Mehta</td>
+          <td>2690</td>
+          <td>Comms Officer</td>
+          <td>Active</td>
+        </tr>
+        <tr>
+          <td>Kofi Mensah</td>
+          <td>2718</td>
+          <td>Scientist</td>
+          <td>Medical bay</td>
+        </tr>
+        <!-- BACKUP RECORD: restored from archive -->
+        <tr hidden>
+          <td>Juno Reyes</td>
+          <td>2847</td>
+          <td>Navigator</td>
+          <td>Missing</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="db-panels">
+      <section class="db-panel">
+        <h2>Crew aboard at launch</h2>
+        <ul>
+          <li>Mina Park</li>
+          <li>Rosa Delgado</li>
+          <li>Kofi Mensah</li>
+          <li>Juno Reyes</li>
+          <li>Theo Okafor</li>
+          <li>Lena Novak</li>
+          <li>Arjun Mehta</li>
+          <li>Sam Whitfield</li>
+        </ul>
+      </section>
+
+      <section class="db-panel">
+        <h2>Final log entries</h2>
+        <ol>
+          <li>06:12 &mdash; The commander starts the morning briefing.</li>
+          <li>06:40 &mdash; The navigator reports a fault in Airlock 2.</li>
+          <li>06:41 &mdash; The navigator leaves to inspect Airlock 2.</li>
+          <li>06:58 &mdash; Airlock 2 cycles. Nobody comes back.</li>
+          <li>07:03 &mdash; Database damaged. The navigator's record was moved to backup.</li>
+        </ol>
+      </section>
+    </div>
+
+    <details class="hint-box">
+      <summary>Hint 1</summary>
+      <p>Compare the launch list with the table. Who is on one but not the other? Then read the last log entry.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 2</summary>
+      <p>Right-click the table and choose <strong>Inspect</strong>. Open up the <code>&lt;table&gt;</code> and look at every <code>&lt;tr&gt;</code> row.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 3</summary>
+      <p>One row has the word <code>hidden</code> in it. Read its <code>&lt;td&gt;</code> cells, or delete <code>hidden</code> to make the row appear.</p>
+    </details>
