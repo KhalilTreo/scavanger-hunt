@@ -1,4 +1,32 @@
 <!--
-title: Camera
-answer: f
+title: Blind Spot
+answer: pulsar
 -->
+    <p>Camera 3 caught something on a wreck as we flew past. Then the feed cut out.</p>
+    <p class="hint">The footage is still in there. Something is sitting on top of it.</p>
+
+    <div class="feed">
+      <canvas class="footage" width="960" height="540"></canvas>
+      <div class="static">
+        <canvas width="192" height="108"></canvas>
+        <span class="static-label">SIGNAL LOST</span>
+      </div>
+      <div class="hud">
+        <span class="hud-cam">CAM 03</span>
+        <span class="hud-rec">&#9679; REC</span>
+        <span class="hud-time">T+ 214:07:31</span>
+      </div>
+    </div>
+
+    <details class="hint-box">
+      <summary>Hint 1</summary>
+      <p>Layers on a web page stack like sheets of paper. The footage is underneath.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 2</summary>
+      <p>Right-click the static and choose <strong>Inspect</strong>. Find <code>z-index</code> in the <strong>Styles</strong> panel.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 3</summary>
+      <p>The layer with the bigger <code>z-index</code> goes on top. Make the static's number smaller than the footage's.</p>
+    </details>
