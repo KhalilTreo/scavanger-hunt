@@ -126,6 +126,7 @@ header .logo { margin-right: auto; }
 .hint-box summary:hover { border-color: var(--accent); }
 .hint-box summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hint-box p { margin: 12px 0 0; font-style: italic; }
+.hint-box.locked summary { opacity: .5; cursor: not-allowed; }
 
 /* Galaxy background (every page). Swap the picture in src/assets/bg/. */
 html { background: var(--bg); }

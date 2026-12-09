@@ -110,3 +110,75 @@ const WRONG_MESSAGES = [
     if (body.dataset.level) localStorage.setItem('riddle-last', location.pathname);
   } catch (_) {}
 })();
+
+// ---- Hint timers ----
+// Every <details class="hint-box"> is locked on a timer and shows a
+// countdown on its label. Times come from DEFAULT_UNLOCK below, by the
+// hint's position on the page. To change one hint, give it its own
+// data-unlock="seconds" (data-unlock="0" = no lock).
+// The start time is saved per level, so refreshing or coming back
+// later doesn't restart the countdown.
+function getLevelStartTime() {
+  const key = 'hintStart:' + location.pathname;
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (saved) return saved;
+    const now = Date.now();
+    localStorage.setItem(key, String(now));
+    return now;
+  } catch (e) {
+    return Date.now(); // storage blocked: fall back to "since this page load"
+  }
+}
+
+function setupHintTimers() {
+  const pageLoaded = getLevelStartTime();
+
+  // Default unlock times, in seconds from the first visit, by hint position.
+  // Hints past the end of this list unlock 2 minutes after the one before.
+  // TODO: maybe only show the first two hint timers once they reach 30 seconds, to avoid cluttering the page with "unlocks in whatever" for a long time.
+  const DEFAULT_UNLOCK = [60, 100, 240];
+
+  document.querySelectorAll('.hint-box').forEach(function (box, i) {
+    let seconds;
+    if (box.dataset.unlock !== undefined) {
+      seconds = Number(box.dataset.unlock); // a hint's own data-unlock wins
+    } else if (i < DEFAULT_UNLOCK.length) {
+      seconds = DEFAULT_UNLOCK[i];
+    } else {
+      seconds = DEFAULT_UNLOCK[DEFAULT_UNLOCK.length - 1] + (i - DEFAULT_UNLOCK.length + 1) * 120;
+    }
+    if (seconds <= 0) return; // data-unlock="0" means never locked
+
+    const summary = box.querySelector('summary');
+    const label = summary.textContent;
+    const unlockAt = pageLoaded + seconds * 1000;
+
+    box.classList.add('locked');
+
+    // While locked, clicking (or pressing Enter on) the hint does nothing.
+    summary.addEventListener('click', function (e) {
+      if (box.classList.contains('locked')) e.preventDefault();
+    });
+
+    function tick() {
+      const secondsLeft = Math.ceil((unlockAt - Date.now()) / 1000);
+      if (secondsLeft <= 0) {
+        box.classList.remove('locked');
+        summary.textContent = label;
+        return;
+      }
+      const m = Math.floor(secondsLeft / 60);
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      summary.textContent = label + ' (unlocks in ' + m + ':' + s + ')';
+      setTimeout(tick, 1000);
+    }
+    tick();
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupHintTimers);
+} else {
+  setupHintTimers();
+}
