@@ -164,6 +164,16 @@ function setupHintTimers() {
       if (box.classList.contains('locked')) e.preventDefault();
     });
 
+    // Freshen the tooltip the moment the Mouse arrives, before it appears.
+    let hovering = false;
+    summary.addEventListener('mouseleave', function () { hovering = false; });
+    summary.addEventListener('mouseenter', function () {
+      hovering = true;
+      if (!box.classList.contains('locked')) return;
+      const left = Math.max(0, Math.ceil((unlockAt - Date.now()) / 1000));
+      summary.title = 'Unlocks in ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    });
+
     function tick() {
       const secondsLeft = Math.ceil((unlockAt - Date.now()) / 1000);
       if (secondsLeft <= 0) {
@@ -176,8 +186,10 @@ function setupHintTimers() {
       const s = String(secondsLeft % 60).padStart(2, '0');
       const timeLeft = m + ':' + s;
 
-      // Hover tooltip always shows the time left.
-      summary.title = 'Unlocks in ' + timeLeft;
+      // Hover tooltip shows the time left. Changing it while the mouse is
+      // over the hint makes the browser restart the tooltip, so it only
+      // updates when the mouse isn't on it.
+      if (!hovering) summary.title = 'Unlocks in ' + timeLeft;
 
       // The label only shows the countdown for the last SHOW_COUNTDOWN_AT seconds.
       if (secondsLeft <= SHOW_COUNTDOWN_AT) {

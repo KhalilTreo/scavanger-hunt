@@ -10,11 +10,12 @@
 <body class="start">
   <header>
     <span class="logo">{{gameTitle}}</span>
-    <span class="level-num">an online riddle</span>
+    <span class="level-num">an online space journey packed with riddles</span>
   </header>
   <main>
     <h1>{{gameTitle}}</h1>
-    <p>Each level is a page. Each page hides an answer.</p>
+    <p>Each level is a page. Each page hides an answer.
+    <br>Can you figure out all the riddles?</p>
     <p class="hint">Suit up. Look closely. The page is more than what it shows.</p>
 
     <fieldset class="suit-picker">
@@ -55,7 +56,7 @@
 
     grid.addEventListener('change', (e) => pick(e.target.value));
 
-    // Continue button (unchanged from before)
+    // Continue button
     try {
       const last = localStorage.getItem('riddle-last');
       if (last) { const c = document.getElementById('continue'); c.href = last; c.hidden = false; }
