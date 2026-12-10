@@ -136,8 +136,11 @@ function setupHintTimers() {
 
   // Default unlock times, in seconds from the first visit, by hint position.
   // Hints past the end of this list unlock 2 minutes after the one before.
-  // TODO: maybe only show the first two hint timers once they reach 30 seconds, to avoid cluttering the page with "unlocks in whatever" for a long time.
-  const DEFAULT_UNLOCK = [60, 100, 240];
+  const DEFAULT_UNLOCK = [60, 120, 240];
+
+  // The countdown appears on the hint's label only when this many seconds
+  // are left. Before that, hovering the hint shows the time in a tooltip.
+  const SHOW_COUNTDOWN_AT = 10;
 
   document.querySelectorAll('.hint-box').forEach(function (box, i) {
     let seconds;
@@ -166,11 +169,22 @@ function setupHintTimers() {
       if (secondsLeft <= 0) {
         box.classList.remove('locked');
         summary.textContent = label;
+        summary.removeAttribute('title');
         return;
       }
       const m = Math.floor(secondsLeft / 60);
       const s = String(secondsLeft % 60).padStart(2, '0');
-      summary.textContent = label + ' (unlocks in ' + m + ':' + s + ')';
+      const timeLeft = m + ':' + s;
+
+      // Hover tooltip always shows the time left.
+      summary.title = 'Unlocks in ' + timeLeft;
+
+      // The label only shows the countdown for the last SHOW_COUNTDOWN_AT seconds.
+      if (secondsLeft <= SHOW_COUNTDOWN_AT) {
+        summary.textContent = label + ' (unlocks in ' + timeLeft + ')';
+      } else {
+        summary.textContent = label;
+      }
       setTimeout(tick, 1000);
     }
     tick();
