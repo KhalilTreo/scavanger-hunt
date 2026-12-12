@@ -1,6 +1,6 @@
 {
-  "title": "Keyhole",
-  "salt": "change-this-to-something-random-before-launch",
+  "title": "Beyond the Stars",
+  "salt": "pepper",
   "hashUrls": true,
   "startKey": "start"
 }

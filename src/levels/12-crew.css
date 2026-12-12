@@ -1,0 +1,79 @@
+.database {
+  max-width: 640px;
+  margin: 24px auto 0;
+  padding: 16px 18px 18px;
+  text-align: left;
+  background: #0b141b;
+  border: 1px solid #4cf0ff44;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  overflow-x: auto;              /* the table scrolls sideways on small phones */
+}
+
+.db-head {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin: 0 0 12px;
+  font-size: 13px; letter-spacing: .2em; color: #9fd8ff;
+}
+.db-warn { color: #ff5a7a; }
+
+/* ---- the table ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: #d8eef5;
+}
+th {
+  text-align: left;
+  padding: 8px 10px;
+  color: #4cf0ff;
+  font-weight: normal;
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #4cf0ff66;
+}
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #ffffff12;
+  white-space: nowrap;
+}
+
+/* the damaged row */
+.corrupted td { color: #ff5a7a; animation: glitch 3s infinite; }
+.corrupted .missing { font-weight: bold; letter-spacing: .1em; }
+@keyframes glitch {
+  0%, 90%, 100% { opacity: 1; transform: none; }
+  92% { opacity: .4; transform: translateX(2px); }
+  95% { opacity: .8; transform: translateX(-2px); }
+}
+
+/* ---- the two lists ---- */
+.db-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  max-width: 640px;
+  margin: 14px auto 0;
+  text-align: left;
+}
+.db-panel {
+  padding: 14px 18px;
+  background: #0b141b;
+  border: 1px solid #4cf0ff44;
+  border-radius: 8px;
+  font: 14px/1.6 'Courier New', monospace;
+  color: #d8eef5;
+}
+.db-panel h2 {
+  margin: 0 0 8px;
+  font: 12px/1.4 'Courier New', monospace;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: #4cf0ff;
+}
+.db-panel ul,
+.db-panel ol { margin: 0; padding-left: 22px; }
+.db-panel li::marker { color: #4cf0ff; }
+
+@media (prefers-reduced-motion: reduce) { .corrupted td { animation: none; } }

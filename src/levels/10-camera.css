@@ -1,0 +1,56 @@
+.feed {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  margin: 24px auto 0;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid #4cf0ff44;
+  border-radius: 8px;
+}
+
+/* All three layers sit in the same spot, stacked on top of each other */
+.footage,
+.static,
+.hud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.footage {
+  z-index: 1;
+}
+
+.static {
+  z-index: 2;
+}
+
+.hud {
+  z-index: 5;
+  pointer-events: none;
+  font: 13px/1 'Courier New', monospace;
+  letter-spacing: .2em;
+  color: #e8f6ff;
+  text-shadow: 0 0 4px #000, 0 0 2px #000;
+}
+
+.hud span { position: absolute; padding: 4px 7px; background: #000a; border-radius: 3px; }
+.hud-cam  { top: 14px; left: 16px; }
+.hud-rec  { top: 14px; right: 16px; color: #ff5a7a; animation: rec 1.2s steps(1) infinite; }
+.hud-time { bottom: 14px; right: 16px; }
+
+/* The static layer's own parts: noise and its label */
+.static canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.static-label {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  padding: 8px 14px; background: #000c; color: #e8f6ff;
+  font: 16px/1 'Courier New', monospace; letter-spacing: .3em; white-space: nowrap;
+}
+/* clicks pass through to the static layer itself, so Inspect selects it */
+.static canvas, .static-label { pointer-events: none; }
+
+@keyframes rec { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hud-rec { animation: none; } }

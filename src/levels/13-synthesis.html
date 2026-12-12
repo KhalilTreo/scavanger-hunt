@@ -1,0 +1,87 @@
+<!--
+title: Synthesis
+answer: mass
+-->
+    <p>The engines need fuel, but the synthesizer mixed every batch wrong.</p>
+    <p class="hint">Fix the mix and the tanks will tell you what they're made of.</p>
+
+    <div class="synth">
+      <div class="cell" id="plasma">
+        <div class="fuel"></div>
+        <p class="name">Plasma</p>
+        <p class="recipe">red 77<br>green 200<br>blue 255</p>
+      </div>
+      <div class="cell" id="helium">
+        <div class="fuel"></div>
+        <p class="name">Helium-3</p>
+        <p class="recipe">red 65<br>green 255<br>blue 140</p>
+      </div>
+      <div class="cell" id="ion">
+        <div class="fuel"></div>
+        <p class="name">Ion</p>
+        <p class="recipe">red 83<br>green 120<br>blue 255</p>
+      </div>
+      <div class="cell" id="xenon">
+        <div class="fuel"></div>
+        <p class="name">Xenon</p>
+        <p class="recipe">red 83<br>green 60<br>blue 230</p>
+      </div>
+    </div>
+    <p class="synth-status"></p>
+
+    <details class="hint-box">
+      <summary>Hint 1</summary>
+      <p>Every fuel is a mix of three things: red, green and blue. The recipe under each tank says how much of each.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 2</summary>
+      <p>Right-click a tank and choose <strong>Inspect</strong>.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 3</summary>
+      <p>In the <strong>Styles</strong> panel, find <code>background-color: rgb(…)</code> and change the three numbers to match the recipe.</p>
+    </details>
+
+    <style>
+      /* Starting mixes, all wrong. These are what players edit. */
+      #plasma .fuel { background-color: rgb(30, 40, 45); }
+      #helium .fuel { background-color: rgb(50, 35, 20); }
+      #ion    .fuel { background-color: rgb(25, 25, 50); }
+      #xenon  .fuel { background-color: rgb(40, 20, 35); }
+
+      .synth {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;
+        margin: 28px auto 0; max-width: 640px;
+      }
+      .synth .cell { width: 120px; text-align: center; }
+      .synth .fuel {
+        position: relative; height: 170px;
+        border: 3px solid #8aa4b5; border-radius: 26px 26px 14px 14px;
+        box-shadow: inset 0 0 0 4px #0b141b, inset 0 -30px 40px #0007;
+        display: grid; place-items: center;
+        transition: box-shadow .4s;
+      }
+      /* glass shine */
+      .synth .fuel::before {
+        content: ""; position: absolute; top: 14px; left: 12px; width: 10px; bottom: 30px;
+        border-radius: 6px; background: #ffffff2a; pointer-events: none;
+      }
+      /* the cap */
+      .synth .fuel::after {
+        content: ""; position: absolute; top: -12px; left: 30%; right: 30%; height: 10px;
+        border-radius: 4px 4px 0 0; background: #8aa4b5;
+      }
+      .synth .letter {
+        font: bold 56px/1 monospace; color: #fff;
+        text-shadow: 0 0 6px #000, 0 0 2px #000;
+      }
+      .synth .cell.ready .fuel {
+        border-color: #fff;
+        box-shadow: inset 0 0 0 4px #0b141b, inset 0 -30px 40px #0004, 0 0 22px 4px #4cf0ff88;
+      }
+      .synth .name { margin: 10px 0 2px; font-weight: bold; }
+      .synth .cell.ready .name::after { content: " ✓"; color: #4cf0ff; }
+      .synth .recipe { margin: 0; font-size: .8em; opacity: .75; }
+      .synth-status { text-align: center; margin-top: 18px; min-height: 1.4em; color: #4cf0ff; }
+    </style>
+    <script src="../assets/levels/l10-synthesis.js"></script>

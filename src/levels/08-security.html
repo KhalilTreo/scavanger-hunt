@@ -1,0 +1,35 @@
+<!--
+title: Locked Out
+answer: SIGMA-9
+form: off
+-->
+    <p>The ship's security system took damage. The terminal won't accept input.</p>
+    <p class="hint">Enter the override code to get through.</p>
+
+    <div class="terminal">
+      <p class="terminal-head">
+        <span class="terminal-title">SECURITY TERMINAL</span>
+        <span class="terminal-alert">&#9888; SYSTEM DAMAGED</span>
+      </p>
+      <p class="terminal-line">&gt; Authentication required.</p>
+      <p class="terminal-line">&gt; Input channel <span class="terminal-bad">LOCKED</span>.</p>
+
+      <!-- The code is SIGMA-9, now figure out how to override the terminal. -->
+      <form id="answer-form" class="terminal-form" autocomplete="off">
+        <input type="text" name="answer" placeholder="OVERRIDE CODE" aria-label="Override code" spellcheck="false" disabled>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <details class="hint-box">
+      <summary>Hint 1</summary>
+      <p>The input box isn't broken. It's been switched off.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 2</summary>
+      <p>Right-click the input box and choose <strong>Inspect</strong>. Look closely at the <code>&lt;input&gt;</code> tag.</p>
+    </details>
+    <details class="hint-box">
+      <summary>Hint 3</summary>
+      <p>Double-click the word <code>disabled</code> in the Elements panel and delete it. Then press Enter.</p>
+    </details>
