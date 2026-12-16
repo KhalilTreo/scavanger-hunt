@@ -1,0 +1,40 @@
+.oldweb {
+  max-width: 680px; margin: 24px auto 0;
+  border: 2px solid #8aa4b5; border-radius: 8px; overflow: hidden;
+  background: #e9e4d4; color: #1b1b1b;
+  box-shadow: 0 0 30px #4cf0ff22;
+}
+.oldweb-bar {
+  display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+  background: #b9c3cc; border-bottom: 2px solid #7d8a96;
+}
+.oldweb-btn {
+  width: 30px; height: 26px; padding: 0; cursor: pointer;
+  background: #dfe4e8; border: 2px outset #f4f6f8; font-size: 14px;
+}
+.oldweb-btn:active { border-style: inset; }
+.oldweb-url {
+  flex: 1; padding: 3px 8px; background: #fff; border: 2px inset #9aa5ad;
+  font: 13px monospace; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.oldweb-page {
+  min-height: 320px; padding: 18px 26px 26px;
+  font-family: "Times New Roman", Times, serif; font-size: 17px; line-height: 1.45;
+}
+.oldweb-page h2 { margin: 0 0 6px; font-size: 28px; color: #13235e; }
+.oldweb-page .stamp { margin: 0 0 14px; font-size: 13px; color: #6b6150; }
+.oldweb-page .notice {
+  padding: 8px 12px; margin: 12px 0; background: #fff6bf; border: 1px dashed #b49a2c; font-size: 15px;
+}
+.oldweb-page ul { padding-left: 22px; }
+.oldweb-page a { color: #0b2bd6; }
+.oldweb-page a:visited { color: #6a1b9a; }
+.oldweb-page.busted { background: #101318; color: #ff5c5c; font-family: monospace; }
+.oldweb-page.busted h2 { color: #ff5c5c; letter-spacing: 2px; }
+.oldweb-page.busted .glitch { color: #ff5c5c99; word-break: break-all; }
+.oldweb-page.busted a { color: #4cf0ff; }
+.oldweb-continue {
+  display: block; margin: 22px auto 0; padding: 10px 26px; cursor: pointer;
+  font: bold 16px sans-serif; color: #04161c; background: #4cf0ff;
+  border: none; border-radius: 6px; box-shadow: 0 0 16px #4cf0ff99;
+}

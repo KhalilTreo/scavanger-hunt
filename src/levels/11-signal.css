@@ -1,0 +1,35 @@
+.wordle { max-width: 520px; margin: 24px auto 0; text-align: center; }
+.wordle-grid { display: inline-grid; gap: 6px; }
+.wordle-row { display: flex; gap: 6px; justify-content: center; }
+.wordle-row.shake { animation: wordle-shake .35s; }
+.wordle-tile {
+  width: 54px; height: 54px; display: grid; place-items: center;
+  font: bold 28px/1 monospace; text-transform: uppercase; color: #dfe9f0;
+  border: 2px solid #3a4a56; border-radius: 6px; background: #0b141b;
+}
+.wordle-tile.filled { border-color: #8aa4b5; }
+.wordle-tile.flip { animation: wordle-flip .45s ease both; }
+.wordle-tile.correct, .wordle-key.correct { background: #2f9e5b; border-color: #2f9e5b; color: #fff; }
+.wordle-tile.present, .wordle-key.present { background: #c9a227; border-color: #c9a227; color: #fff; }
+.wordle-tile.absent,  .wordle-key.absent  { background: #2a333b; border-color: #2a333b; color: #8a98a4; }
+.wordle-msg { min-height: 1.5em; margin: 14px 0 10px; color: #4cf0ff; }
+.wordle-keys { display: grid; gap: 6px; }
+.wordle-keyrow { display: flex; gap: 5px; justify-content: center; }
+.wordle-key {
+  min-width: 36px; height: 46px; padding: 0 6px; cursor: pointer;
+  font: bold 15px sans-serif; text-transform: uppercase; color: #dfe9f0;
+  background: #3a4a56; border: none; border-radius: 6px;
+}
+.wordle-key.wide { min-width: 62px; font-size: 12px; }
+.wordle-btn {
+  margin-top: 4px; padding: 10px 26px; cursor: pointer;
+  font: bold 16px sans-serif; color: #04161c; background: #4cf0ff;
+  border: none; border-radius: 6px;
+}
+@keyframes wordle-flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+@keyframes wordle-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (max-width: 480px) {
+  .wordle-tile { width: 44px; height: 44px; font-size: 22px; }
+  .wordle-key { min-width: 26px; padding: 0 3px; }
+  .wordle-key.wide { min-width: 48px; }
+}
