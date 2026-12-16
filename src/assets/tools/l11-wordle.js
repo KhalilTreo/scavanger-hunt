@@ -14,7 +14,7 @@ const MAX_GUESSES = 6;
 
 // Guesses must be in this list (one word per line). Make it with
 // tools/make-wordlist.js. If the file is missing, any letters are allowed.
-const WORD_LIST = '../assets/levels/words5.txt';
+const WORD_LIST = '../assets/levels/wordlist.txt';
 
 (function () {
   const word = atob(SECRET).toLowerCase();

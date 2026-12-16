@@ -136,7 +136,7 @@ function setupHintTimers() {
 
   // Default unlock times, in seconds from the first visit, by hint position.
   // Hints past the end of this list unlock 2 minutes after the one before.
-  const DEFAULT_UNLOCK = [60, 120, 240];
+  const DEFAULT_UNLOCK = [30, 60, 120];
 
   // The countdown appears on the hint's label only when this many seconds
   // are left. Before that, hovering the hint shows the time in a tooltip.

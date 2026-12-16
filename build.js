@@ -49,7 +49,7 @@ const debugList = [];
 const fill = (tpl, vars) => tpl.replace(/{{(\w+)}}/g, (_, k) => (k in vars ? vars[k] : ''));
 
 const FORM = `<form id="answer-form" autocomplete="off">
-    <input name="answer" placeholder="Your answer" aria-label="Answer" autofocus>
+    <input name="answer" placeholder="Your answer" aria-label="Answer">
     <button type="submit">Submit</button>
     <p id="feedback" role="status"></p>
   </form>`;
